@@ -83,7 +83,7 @@
     <div class="top">
       <div>
         <h1>Zgłoś naprawę telefonu</h1>
-        <p class="sub">Wybierz model i usterki (ceny już z wymianą; ekrany liczone jako baza LCD + marża) — albo zadzwoń: <strong>507 500 650</strong>.</p>
+        <p class="sub">Wybierz model i usterki (ceny już z wymianą, orientacyjnie „od”) — albo zadzwoń: <strong>507 500 650</strong>.</p>
       </div>
       <span class="badge">Serwis</span>
     </div>
@@ -92,7 +92,7 @@
       <a class="btn-link call" href="tel:507500650">Zadzwoń teraz</a>
       <a class="btn-link sms" href="sms:507500650">Wyślij SMS</a>
       <div class="price-pill" aria-live="polite">
-        <span>Cena za usługę:</span>
+        <span>Wstępna wycena:</span>
         <strong id="topPriceOut">0 zł</strong>
       </div>
     </div>
@@ -223,7 +223,7 @@
       <div class="box">
         <strong>Orientacyjny koszt naprawy (z wymianą):</strong>
         <div class="price-big" id="priceOut">0 zł</div>
-        <div class="sub">Cena orientacyjna (część + robocizna + marża). W przypadku oryginałów i zalania potwierdzamy po sprawdzeniu hurtowni i oględzinach.</div>
+        <div class="sub">Kwota jest wyłącznie wstępna („od”). Ostateczną cenę potwierdzamy po sprawdzeniu dostępności części w hurtowni i oględzinach urządzenia — naprawę rozpoczynamy po Twojej akceptacji.</div>
       </div>
 
       <div class="box">
@@ -366,47 +366,34 @@
       const tierBoost = getTierBoost(brandEl.value, presetModelEl.value);
 
       let total = 0;
-      let needsConfirm = false;
 
       const issueDetails = checked.map(key => {
         const baseLabel = ISSUE_LABELS[key] || key;
         if (key === "battery") {
           const t = batteryTypeEl.value;
           total += table.battery[t] + MARGIN_BATTERY;
-          if (t === "oryg") {
-            total += tierBoost;
-            needsConfirm = true;
-          }
+          if (t === "oryg") total += tierBoost;
           return `${baseLabel} (${t === "oryg" ? "oryginał" : "zamiennik"})`;
         }
         if (key === "screen") {
           const t = screenTypeEl.value;
           const lcdWithMargin = table.screenLcdBase + MARGIN_SCREEN;
-          if (t === "oled") {
-            total += lcdWithMargin + DIFF_OLED + tierBoost;
-          } else if (t === "oryg") {
-            total += lcdWithMargin + DIFF_ORIG + tierBoost;
-            needsConfirm = true;
-          } else {
-            total += lcdWithMargin;
-          }
+          if (t === "oled") total += lcdWithMargin + DIFF_OLED + tierBoost;
+          else if (t === "oryg") total += lcdWithMargin + DIFF_ORIG + tierBoost;
+          else total += lcdWithMargin;
           const label = t === "oryg" ? "oryginał" : t === "oled" ? "OLED" : "LCD";
           return `${baseLabel} (${label})`;
         }
         if (key === "camera") {
           const t = cameraTypeEl.value;
           total += table.camera[t] + MARGIN_CAMERA;
-          if (t === "oryg") needsConfirm = true;
           return `${baseLabel} (${t === "oryg" ? "oryginał / nowy" : "zamiennik / używany"})`;
         }
-        if (key === "water") needsConfirm = true;
         total += table[key] || 0;
         return baseLabel;
       });
 
-      const hasOther = checked.includes("other");
-      const prefix = (hasOther || needsConfirm) && total > 0 ? "od " : "";
-      const formattedPrice = total > 0 ? `${prefix}${total} zł` : "0 zł";
+      const formattedPrice = total > 0 ? `od ${total} zł` : "0 zł";
       topPriceOut.textContent = formattedPrice;
       priceOut.textContent = formattedPrice;
 
@@ -423,7 +410,8 @@
         `Urządzenie: ${brandEl.value} — ${modelName}`,
         `Usterki: ${issueDetails.length ? issueDetails.join(", ") : "(brak)"}`,
         `Opis własny: ${desc || "(brak)"}`,
-        `Orientacyjny koszt (z wymianą): ${total > 0 ? formattedPrice : "do wyceny"}`,
+        `Wstępna wycena (z wymianą): ${total > 0 ? formattedPrice : "do wyceny"}`,
+        `Uwaga: kwota orientacyjna („od”), ostateczną cenę potwierdzamy po sprawdzeniu części i oględzinach.`,
         `Wysyłka: ${method}`,
         paczkomat ? `Paczkomat: ${paczkomat}` : null,
         (recipient || street || postal || city) ? `Adres: ${[recipient, street, `${postal} ${city}`.trim()].filter(Boolean).join(", ")}` : null,
