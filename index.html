@@ -47,6 +47,7 @@
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--card-2); color: var(--text); font-size: 14px;
     }
+    textarea { min-height: 84px; resize: vertical; }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
     .chip {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
@@ -55,6 +56,11 @@
     }
     .chip input { width: auto; margin: 0; }
     .choices { display: flex; gap: 8px; flex-wrap: wrap; }
+    .delivery-box {
+      padding: 12px; border-radius: 12px; background: var(--card-2);
+      border: 1px solid var(--border); margin-top: 8px;
+    }
+    .hidden { display: none; }
     .box { margin-top: 14px; padding: 13px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); }
     pre { margin: 6px 0 0; white-space: pre-wrap; font-size: 12px; color: #e2e8f0; }
     .msg { margin-top: 12px; font-size: 13px; font-weight: 600; }
@@ -129,168 +135,213 @@
             <label class="chip"><input type="checkbox" value="Czyszczenie aparatów" />Czyszczenie aparatów</label>
             <label class="chip"><input type="checkbox" value="Wgrywanie systemów" />Wgrywanie systemów</label>
             <label class="chip"><input type="checkbox" value="Złącze ładowania" />Złącze ładowania</label>
+            <label class="chip"><input type="checkbox" value="Głośnik / mikrofon" />Głośnik / mikrofon</label>
+            <label class="chip"><input type="checkbox" value="Anteny" />Anteny</label>
             <label class="chip"><input type="checkbox" value="Zalanie" />Zalanie</label>
             <label class="chip"><input type="checkbox" value="Face ID / czujniki" />Face ID / czujniki</label>
-            <label class="chip"><input type="checkbox" value="Głośnik / mikrofon" />Głośnik / mikrofon</label>
             <label class="chip"><input type="checkbox" value="Inna usterka" />Inna usterka</label>
           </div>
         </div>
 
         <div class="full">
+          <label class="f" for="customIssue">Wpisz własnymi słowami, co się popsuło</label>
+          <textarea id="customIssue" placeholder="np. cichy głośnik rozmów, gubi zasięg LTE, przerywa ładowanie..."></textarea>
+        </div>
+
+        <div class="full">
+          <label class="f">Sposób wysyłki / dostawy</label>
+          <div class="choices" id="deliveryWrap">
+            <label class="chip"><input type="radio" name="deliveryMethod" value="Poczta" checked />Poczta</label>
+            <label class="chip"><input type="radio" name="deliveryMethod" value="InPost kurier" />InPost kurier</label>
+            <label class="chip"><input type="radio" name="deliveryMethod" value="InPost Paczkomat" />InPost Paczkomat</label>
+            <label class="chip"><input type="radio" name="deliveryMethod" value="Odbiór osobisty" />Odbiór osobisty</label>
+          </div>
+
+          <div class="delivery-box" id="deliveryFields">
+            <div id="paczkomatField" class="hidden">
+              <label class="f" for="paczkomatCode">Kod Paczkomatu InPost (do odesłania)</label>
+              <input id="paczkomatCode" type="text" placeholder="np. NOW01A" />
+            </div>
+
+            <div id="addressFields">
+              <div class="grid">
+                <div class="full">
+                  <label class="f" for="recipientName">Imię i nazwisko / odbiorca</label>
+                  <input id="recipientName" type="text" placeholder="np. Jan Kowalski" />
+                </div>
+                <div class="full">
+                  <label class="f" for="streetAddress">Ulica i numer domu/mieszkania</label>
+                  <input id="streetAddress" type="text" placeholder="np. ul. Przykładowa 1" />
+                </div>
+                <div>
+                  <label class="f" for="postalCode">Kod pocztowy</label>
+                  <input id="postalCode" type="text" placeholder="np. 34-400" />
+                </div>
+                <div>
+                  <label class="f" for="city">Miejscowość</label>
+                  <input id="city" type="text" placeholder="np. Nowy Targ" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="full">
           <label class="f">Jak mamy się skontaktować?</label>
-          <div class="choices">
-            <label class="chip"><input type="radio" name="contactPref" value="Telefon" checked />Telefon</label>
-            <label class="chip"><input type="radio" name="contactPref" value="SMS" />SMS</label>
-            <label class="chip"><input type="radio" name="contactPref" value="E-mail" />Adres e-mail</label>
+          <div class="choices" id="contactWrap">
+            <label class="chip"><input type="radio" name="contactMethod" value="Telefon" checked />Telefon</label>
+            <label class="chip"><input type="radio" name="contactMethod" value="SMS" />SMS</label>
+            <label class="chip"><input type="radio" name="contactMethod" value="E-mail" />E-mail</label>
           </div>
         </div>
 
         <div>
-          <label class="f" for="clientPhone">Twój numer telefonu</label>
-          <input id="clientPhone" type="tel" placeholder="np. 600 123 456" />
+          <label class="f" for="phone">Twój numer telefonu</label>
+          <input id="phone" type="tel" required placeholder="np. 600 123 456" />
         </div>
+
         <div>
-          <label class="f" for="clientEmail">Twój adres e-mail</label>
-          <input id="clientEmail" type="email" placeholder="np. jan@przyklad.pl" />
+          <label class="f" for="email">Twój e-mail</label>
+          <input id="email" type="email" placeholder="np. klient@domena.pl" />
         </div>
 
-        <div class="full">
-          <label class="f" for="photos">Zdjęcia telefonu (opcjonalnie)</label>
-          <input id="photos" type="file" accept="image/*" multiple />
-        </div>
-
-        <div class="full">
-          <label class="f" for="notes">Opis / uwagi</label>
-          <textarea id="notes" rows="2" placeholder="np. nie działa ładowanie, kiedy pasuje kontakt"></textarea>
+        <div class="full quick-bar" style="margin-bottom: 0;">
+          <button type="submit" class="ok" id="submitBtn">Wyślij zgłoszenie</button>
+          <button type="button" class="sec" id="copyBtn">Kopiuj podsumowanie</button>
         </div>
       </div>
 
+      <div id="statusMsg" class="msg" role="status"></div>
       <div class="box">
-        <span class="f">Podgląd zgłoszenia</span>
-        <pre id="preview"></pre>
+        <strong>Podsumowanie zgłoszenia</strong>
+        <pre id="summaryBox">Uzupełnij formularz, aby zobaczyć podgląd.</pre>
       </div>
-
-      <div class="quick-bar">
-        <button type="submit" class="ok" id="sendBtn">Wyślij zgłoszenie</button>
-        <button type="button" class="sec" id="copyBtn">Kopiuj tekst</button>
-      </div>
-      <div class="msg" id="status" role="status"></div>
     </form>
   </div>
 
   <script>
-    const PHONE = '507500650';
-    const EMAIL = 'slowikkrystian28@gmail.com';
-    const SUBMIT_URL = `https://formsubmit.co/ajax/${encodeURIComponent(EMAIL)}`;
-
     const MODELS = {
-      iPhone: [
-        'iPhone 11', 'iPhone 11 Pro', 'iPhone 11 Pro Max',
-        'iPhone 12 mini', 'iPhone 12', 'iPhone 12 Pro', 'iPhone 12 Pro Max',
-        'iPhone 13 mini', 'iPhone 13', 'iPhone 13 Pro', 'iPhone 13 Pro Max',
-        'iPhone 14', 'iPhone 14 Plus', 'iPhone 14 Pro', 'iPhone 14 Pro Max',
-        'iPhone 15', 'iPhone 15 Plus', 'iPhone 15 Pro', 'iPhone 15 Pro Max',
-        'iPhone 16', 'iPhone 16 Plus', 'iPhone 16 Pro', 'iPhone 16 Pro Max',
-        'Inny model (wpisz niżej)'
-      ],
-      Samsung: [
-        'Galaxy S21 / S22 / S23 / S24 / S25', 'Galaxy A15 / A35 / A55', 'Galaxy Z Flip / Fold',
-        'Inny model (wpisz niżej)'
-      ],
-      Inne: ['Wpisz model w polu poniżej']
+      "iPhone": ["iPhone 11", "iPhone 12", "iPhone 13 mini", "iPhone 13", "iPhone 14", "iPhone 14 Pro", "iPhone 15", "iPhone 15 Pro", "iPhone 16"],
+      "Samsung": ["Galaxy S22", "Galaxy S23", "Galaxy S24", "Galaxy A54", "Galaxy A55"],
+      "Inne": ["Redmi Note 13", "Poco X6", "Huawei P30", "Motorola Edge", "Inny model"]
     };
 
-    const brandEl = document.getElementById('brand');
-    const presetEl = document.getElementById('presetModel');
-    const customEl = document.getElementById('customModel');
-    const phoneEl = document.getElementById('clientPhone');
-    const emailEl = document.getElementById('clientEmail');
-    const notesEl = document.getElementById('notes');
-    const photosEl = document.getElementById('photos');
-    const previewEl = document.getElementById('preview');
-    const smsLink = document.getElementById('smsQuickLink');
-    const statusEl = document.getElementById('status');
+    const ENDPOINT = "https://formspree.io/f/TWOJ_ID"; // Podmień na swój endpoint z poprzedniego pliku
+
+    const brandEl = document.getElementById("brand");
+    const presetModelEl = document.getElementById("presetModel");
+    const customModelEl = document.getElementById("customModel");
+    const customIssueEl = document.getElementById("customIssue");
+    const paczkomatField = document.getElementById("paczkomatField");
+    const addressFields = document.getElementById("addressFields");
+    const deliveryFields = document.getElementById("deliveryFields");
+    const summaryBox = document.getElementById("summaryBox");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+    const form = document.getElementById("repairForm");
 
     function fillModels() {
       const list = MODELS[brandEl.value] || [];
-      presetEl.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join('');
+      presetModelEl.innerHTML = list.map((m) => `<option value="${m}">${m}</option>`).join("");
     }
 
-    function getSummary() {
-      const issues = [...document.querySelectorAll('#issuesWrap input:checked')].map(i => i.value);
-      const pref = document.querySelector('input[name="contactPref"]:checked')?.value || 'Telefon';
-      const model = customEl.value.trim() || presetEl.value;
-      const photos = [...(photosEl.files || [])].map(f => f.name).join(', ') || 'brak';
-      return [
-        `Marka: ${brandEl.value}`,
-        `Model: ${model}`,
-        `Usterki: ${issues.length ? issues.join(', ') : 'brak'}`,
-        `Kontakt: ${pref}`,
-        `Telefon klienta: ${phoneEl.value.trim() || 'brak'}`,
-        `E-mail klienta: ${emailEl.value.trim() || 'brak'}`,
-        `Zdjęcia: ${photos}`,
-        `Uwagi: ${notesEl.value.trim() || 'brak'}`
-      ].join('\n');
+    function getPayload() {
+      const issues = Array.from(document.querySelectorAll('#issuesWrap input[type="checkbox"]:checked')).map((el) => el.value);
+      const deliveryMethod = document.querySelector('input[name="deliveryMethod"]:checked')?.value || "";
+      const contactMethod = document.querySelector('input[name="contactMethod"]:checked')?.value || "";
+      return {
+        brand: brandEl.value,
+        model: customModelEl.value.trim() || presetModelEl.value,
+        issues,
+        customIssue: customIssueEl.value.trim(),
+        deliveryMethod,
+        paczkomatCode: document.getElementById("paczkomatCode").value.trim(),
+        recipientName: document.getElementById("recipientName").value.trim(),
+        streetAddress: document.getElementById("streetAddress").value.trim(),
+        postalCode: document.getElementById("postalCode").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        contactMethod,
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim()
+      };
     }
 
-    function update() {
-      const text = getSummary();
-      previewEl.textContent = text;
-      smsLink.href = `sms:${PHONE}?body=${encodeURIComponent(text)}`;
+    function updateDeliveryUI() {
+      const method = document.querySelector('input[name="deliveryMethod"]:checked')?.value || "";
+      paczkomatField.classList.toggle("hidden", method !== "InPost Paczkomat");
+      const showAddress = method === "Poczta" || method === "InPost kurier";
+      addressFields.classList.toggle("hidden", !showAddress);
+      deliveryFields.classList.toggle("hidden", method === "Odbiór osobisty");
     }
 
-    brandEl.addEventListener('change', () => { fillModels(); update(); });
-    document.querySelectorAll('input, select, textarea').forEach(el => {
-      el.addEventListener('input', update);
-      el.addEventListener('change', update);
-    });
+    function updateSummary() {
+      const p = getPayload();
+      const lines = [
+        `Urządzenie: ${p.brand} — ${p.model || "(brak)"}`,
+        `Usterki: ${p.issues.length ? p.issues.join(", ") : "(brak zaznaczonych)"}`,
+        `Opis usterki: ${p.customIssue || "(brak)"}`,
+        `Wysyłka: ${p.deliveryMethod}`,
+        p.paczkomatCode ? `Paczkomat: ${p.paczkomatCode}` : null,
+        (p.recipientName || p.streetAddress || p.postalCode || p.city)
+          ? `Adres: ${[p.recipientName, p.streetAddress, `${p.postalCode} ${p.city}`.trim()].filter(Boolean).join(", ")}`
+          : null,
+        `Kontakt: ${p.contactMethod} | Tel: ${p.phone || "-"} | E-mail: ${p.email || "-"}`
+      ].filter(Boolean);
+      summaryBox.textContent = lines.join("\n");
+    }
 
-    document.getElementById('copyBtn').addEventListener('click', async () => {
+    brandEl.addEventListener("change", () => { fillModels(); updateSummary(); });
+    form.addEventListener("input", () => { updateDeliveryUI(); updateSummary(); });
+    form.addEventListener("change", () => { updateDeliveryUI(); updateSummary(); });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(getSummary());
-        statusEl.className = 'msg ok';
-        statusEl.textContent = 'Skopiowano treść zgłoszenia.';
+        await navigator.clipboard.writeText(summaryBox.textContent);
+        statusMsg.className = "msg ok";
+        statusMsg.textContent = "Skopiowano podsumowanie do schowka.";
       } catch {
-        statusEl.className = 'msg err';
-        statusEl.textContent = 'Nie udało się skopiować.';
+        statusMsg.className = "msg err";
+        statusMsg.textContent = "Nie udało się skopiować podsumowania.";
       }
     });
 
-    document.getElementById('repairForm').addEventListener('submit', async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const pref = document.querySelector('input[name="contactPref"]:checked')?.value || 'Telefon';
-      if (!phoneEl.value.trim() && !emailEl.value.trim()) {
-        statusEl.className = 'msg err';
-        statusEl.textContent = 'Podaj numer telefonu lub e-mail.';
+      statusMsg.className = "msg";
+      statusMsg.textContent = "";
+
+      const payload = getPayload();
+      if (!payload.issues.length && !payload.customIssue) {
+        statusMsg.className = "msg err";
+        statusMsg.textContent = "Zaznacz przynajmniej jedną usterkę albo wpisz opis problemu.";
         return;
       }
-      const btn = document.getElementById('sendBtn');
-      btn.disabled = true;
-      statusEl.className = 'msg ok';
-      statusEl.textContent = 'Wysyłanie...';
+
+      submitBtn.disabled = true;
       try {
-        const res = await fetch(SUBMIT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            _subject: `Naprawa: ${brandEl.value} (${pref})`,
-            _captcha: 'false',
-            'Zgłoszenie naprawy': getSummary()
-          })
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error();
-        statusEl.className = 'msg ok';
-        statusEl.textContent = 'Zgłoszenie wysłane. Możesz też użyć „Zadzwoń teraz” lub „Wyślij SMS”.';
+        if (!res.ok) throw new Error("Błąd wysyłki");
+        statusMsg.className = "msg ok";
+        statusMsg.textContent = "Zgłoszenie zostało wysłane.";
+        form.reset();
+        fillModels();
+        updateDeliveryUI();
+        updateSummary();
       } catch {
-        statusEl.className = 'msg err';
-        statusEl.textContent = 'Nie udało się wysłać automatycznie — kliknij „Wyślij SMS” lub „Zadzwoń teraz”.';
+        statusMsg.className = "msg err";
+        statusMsg.textContent = "Nie udało się wysłać zgłoszenia. Sprawdź adres wysyłki w kodzie.";
       } finally {
-        btn.disabled = false;
+        submitBtn.disabled = false;
       }
     });
 
     fillModels();
-    update();
+    updateDeliveryUI();
+    updateSummary();
   </script>
 </body>
 </html>
