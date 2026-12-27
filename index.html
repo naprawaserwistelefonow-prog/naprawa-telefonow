@@ -149,8 +149,8 @@
             <label class="f" for="screenType">Ekran — LCD / OLED / oryginał</label>
             <select id="screenType">
               <option value="lcd" selected>LCD (baza)</option>
-              <option value="oled">OLED (+150 zł względem LCD)</option>
-              <option value="oryg">Oryginał (+300 zł względem LCD)</option>
+              <option value="oled">OLED (+150 zł względem LCD + próg modelu)</option>
+              <option value="oryg">Oryginał (+300 zł względem LCD + próg modelu)</option>
             </select>
           </div>
 
@@ -244,14 +244,21 @@
     const DIFF_OLED = 150;
     const DIFF_ORIG = 300;
 
-    const IPHONE_MODELS = [
-      "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max",
-      "iPhone 12 mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max",
-      "iPhone 13 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max",
-      "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max",
-      "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max",
-      "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max"
-    ];
+    // Progi dopłat dla OLED i oryginału (ekran oraz bateria):
+    // - do iPhone 13 włącznie: +100 zł
+    // - powyżej iPhone 13 (14, 14 Plus, 15, 15 Plus): +200 zł
+    // - powyżej iPhone 15 Pro (15 Pro, 15 Pro Max, 16, 16 Pro, 16 Pro Max): +300 zł
+    const IPHONE_PREMIUM_TIER_BOOST = {
+      "iPhone 11": 100, "iPhone 11 Pro": 100, "iPhone 11 Pro Max": 100,
+      "iPhone 12 mini": 100, "iPhone 12": 100, "iPhone 12 Pro": 100, "iPhone 12 Pro Max": 100,
+      "iPhone 13 mini": 100, "iPhone 13": 100, "iPhone 13 Pro": 100, "iPhone 13 Pro Max": 100,
+      "iPhone 14": 200, "iPhone 14 Plus": 200, "iPhone 14 Pro": 200, "iPhone 14 Pro Max": 200,
+      "iPhone 15": 200, "iPhone 15 Plus": 200,
+      "iPhone 15 Pro": 300, "iPhone 15 Pro Max": 300,
+      "iPhone 16": 300, "iPhone 16 Pro": 300, "iPhone 16 Pro Max": 300
+    };
+
+    const IPHONE_MODELS = Object.keys(IPHONE_PREMIUM_TIER_BOOST);
 
     const MODELS = {
       "iPhone": IPHONE_MODELS,
@@ -331,6 +338,13 @@
       return GROUP_ANDROID;
     }
 
+    function getTierBoost(brand, model) {
+      if (brand === "iPhone" && IPHONE_PREMIUM_TIER_BOOST[model]) {
+        return IPHONE_PREMIUM_TIER_BOOST[model];
+      }
+      return 0;
+    }
+
     function getCheckedIssues() {
       return Array.from(document.querySelectorAll('#issuesWrap input[type="checkbox"]:checked')).map(c => c.value);
     }
@@ -349,6 +363,7 @@
 
       const modelName = customModelEl.value.trim() || presetModelEl.value;
       const table = getPriceTable(brandEl.value, presetModelEl.value);
+      const tierBoost = getTierBoost(brandEl.value, presetModelEl.value);
 
       let total = 0;
       let needsConfirm = false;
@@ -357,4 +372,126 @@
         const baseLabel = ISSUE_LABELS[key] || key;
         if (key === "battery") {
           const t = batteryTypeEl.value;
-          total += table.battery[t
+          total += table.battery[t] + MARGIN_BATTERY;
+          if (t === "oryg") {
+            total += tierBoost;
+            needsConfirm = true;
+          }
+          return `${baseLabel} (${t === "oryg" ? "oryginał" : "zamiennik"})`;
+        }
+        if (key === "screen") {
+          const t = screenTypeEl.value;
+          const lcdWithMargin = table.screenLcdBase + MARGIN_SCREEN;
+          if (t === "oled") {
+            total += lcdWithMargin + DIFF_OLED + tierBoost;
+          } else if (t === "oryg") {
+            total += lcdWithMargin + DIFF_ORIG + tierBoost;
+            needsConfirm = true;
+          } else {
+            total += lcdWithMargin;
+          }
+          const label = t === "oryg" ? "oryginał" : t === "oled" ? "OLED" : "LCD";
+          return `${baseLabel} (${label})`;
+        }
+        if (key === "camera") {
+          const t = cameraTypeEl.value;
+          total += table.camera[t] + MARGIN_CAMERA;
+          if (t === "oryg") needsConfirm = true;
+          return `${baseLabel} (${t === "oryg" ? "oryginał / nowy" : "zamiennik / używany"})`;
+        }
+        if (key === "water") needsConfirm = true;
+        total += table[key] || 0;
+        return baseLabel;
+      });
+
+      const hasOther = checked.includes("other");
+      const prefix = (hasOther || needsConfirm) && total > 0 ? "od " : "";
+      const formattedPrice = total > 0 ? `${prefix}${total} zł` : "0 zł";
+      topPriceOut.textContent = formattedPrice;
+      priceOut.textContent = formattedPrice;
+
+      const paczkomat = document.getElementById("paczkomatCode").value.trim();
+      const recipient = document.getElementById("recipientName").value.trim();
+      const street = document.getElementById("streetAddress").value.trim();
+      const postal = document.getElementById("postalCode").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const desc = customIssueEl.value.trim();
+
+      const lines = [
+        `Urządzenie: ${brandEl.value} — ${modelName}`,
+        `Usterki: ${issueDetails.length ? issueDetails.join(", ") : "(brak)"}`,
+        `Opis własny: ${desc || "(brak)"}`,
+        `Orientacyjny koszt (z wymianą): ${total > 0 ? formattedPrice : "do wyceny"}`,
+        `Wysyłka: ${method}`,
+        paczkomat ? `Paczkomat: ${paczkomat}` : null,
+        (recipient || street || postal || city) ? `Adres: ${[recipient, street, `${postal} ${city}`.trim()].filter(Boolean).join(", ")}` : null,
+        `Tel: ${phone || "-"} | E-mail: ${email || "-"}`
+      ].filter(Boolean);
+
+      summaryBox.textContent = lines.join("\n");
+      return { modelName, issueDetails, desc, total, formattedPrice, method, paczkomat, recipient, street, postal, city, phone, email, summary: lines.join("\n") };
+    }
+
+    brandEl.addEventListener("change", () => { fillModels(); updateUI(); });
+    form.addEventListener("input", updateUI);
+    form.addEventListener("change", updateUI);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryBox.textContent);
+        statusMsg.className = "msg ok";
+        statusMsg.textContent = "Skopiowano podsumowanie.";
+      } catch {
+        statusMsg.className = "msg err";
+        statusMsg.textContent = "Nie udało się skopiować.";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = updateUI();
+      if (!data.issueDetails.length && !data.desc) {
+        statusMsg.className = "msg err";
+        statusMsg.textContent = "Zaznacz usterkę albo wpisz opis problemu.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        const payload = {
+          _subject: `Naprawa: ${data.modelName} (${data.formattedPrice})`,
+          _template: "table",
+          _captcha: "false",
+          "Podsumowanie zgłoszenia": data.summary,
+          "Telefon": data.phone || "brak",
+          "E-mail klienta": data.email || "brak"
+        };
+        if (data.email) payload._replyto = data.email;
+
+        const res = await fetch(FORMSUBMIT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || out.success === false) throw new Error("Błąd");
+        statusMsg.className = "msg ok";
+        statusMsg.textContent = "Zgłoszenie zostało wysłane na e-mail.";
+        form.reset();
+        fillModels();
+        updateUI();
+      } catch {
+        statusMsg.className = "msg err";
+        statusMsg.textContent = `Nie udało się wysłać automatycznie. Użyj „Kopiuj podsumowanie” i wyślij na ${TARGET_EMAIL}.`;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    fillModels();
+    updateUI();
+  </script>
+</body>
+</html>
