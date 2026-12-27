@@ -17,7 +17,7 @@
       background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
     }
     .wrap {
-      max-width: 720px; margin: 0 auto; background: var(--card);
+      max-width: 780px; margin: 0 auto; background: var(--card);
       border: 1px solid var(--border); border-radius: 18px; padding: 22px 18px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
@@ -25,10 +25,7 @@
     h1 { margin: 0; font-size: 22px; }
     .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
     .badge { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(59,130,246,.15); border: 1px solid rgba(96,165,250,.35); color: #93c5fd; font-weight: 600; }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-    @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
-    .gallery svg { width: 100%; height: 84px; border-radius: 10px; border: 1px solid var(--border); display: block; }
-    .quick-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .quick-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 18px; }
     .btn-link, button {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       text-decoration: none; cursor: pointer; border: 0; border-radius: 10px;
@@ -36,9 +33,17 @@
     }
     .btn-link.call { background: var(--success); }
     .btn-link.sms { background: #334155; }
+    .price-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #e2e8f0; font-size: 13px; font-weight: 600;
+    }
+    .price-pill strong { color: #60a5fa; font-size: 18px; font-weight: 800; }
     button.ok { background: var(--success); }
     button.sec { background: #334155; }
     button:hover, .btn-link:hover { filter: brightness(1.08); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
     .full { grid-column: 1 / -1; }
@@ -47,7 +52,7 @@
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--card-2); color: var(--text); font-size: 14px;
     }
-    textarea { min-height: 84px; resize: vertical; }
+    textarea { min-height: 82px; resize: vertical; }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
     .chip {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
@@ -62,6 +67,7 @@
     }
     .hidden { display: none; }
     .box { margin-top: 14px; padding: 13px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); }
+    .price-big { font-size: 26px; font-weight: 800; color: #60a5fa; margin-top: 4px; }
     pre { margin: 6px 0 0; white-space: pre-wrap; font-size: 12px; color: #e2e8f0; }
     .msg { margin-top: 12px; font-size: 13px; font-weight: 600; }
     .msg.ok { color: var(--success); }
@@ -73,79 +79,89 @@
     <div class="top">
       <div>
         <h1>Zgłoś naprawę telefonu</h1>
-        <p class="sub">Wybierz markę, model i usterkę — albo zadzwoń od razu: <strong>507 500 650</strong>.</p>
+        <p class="sub">Wybierz model i usterki (ceny już z wymianą) — albo zadzwoń: <strong>507 500 650</strong>.</p>
       </div>
       <span class="badge">Serwis</span>
     </div>
 
-    <div class="gallery" aria-label="Przykładowe usługi">
-      <svg viewBox="0 0 240 84" xmlns="http://www.w3.org/2000/svg">
-        <rect width="240" height="84" fill="#0f172a"/>
-        <rect x="14" y="16" width="52" height="52" rx="8" fill="#1d4ed8"/>
-        <text x="80" y="39" fill="#f8fafc" font-size="14" font-weight="700">Ekrany i baterie</text>
-        <text x="80" y="58" fill="#94a3b8" font-size="11">Szybka wymiana</text>
-      </svg>
-      <svg viewBox="0 0 240 84" xmlns="http://www.w3.org/2000/svg">
-        <rect width="240" height="84" fill="#0f172a"/>
-        <rect x="14" y="16" width="52" height="52" rx="8" fill="#059669"/>
-        <text x="80" y="39" fill="#f8fafc" font-size="14" font-weight="700">Aparaty i plecki</text>
-        <text x="80" y="58" fill="#94a3b8" font-size="11">Wymiana i czyszczenie</text>
-      </svg>
-      <svg viewBox="0 0 240 84" xmlns="http://www.w3.org/2000/svg">
-        <rect width="240" height="84" fill="#0f172a"/>
-        <rect x="14" y="16" width="52" height="52" rx="8" fill="#7c3aed"/>
-        <text x="80" y="39" fill="#f8fafc" font-size="14" font-weight="700">System i diagnostyka</text>
-        <text x="80" y="58" fill="#94a3b8" font-size="11">Oprogramowanie</text>
-      </svg>
-    </div>
-
     <div class="quick-bar">
       <a class="btn-link call" href="tel:507500650">Zadzwoń teraz</a>
-      <a class="btn-link sms" id="smsQuickLink" href="sms:507500650">Wyślij SMS</a>
+      <a class="btn-link sms" href="sms:507500650">Wyślij SMS</a>
+      <div class="price-pill" aria-live="polite">
+        <span>Cena za usługę:</span>
+        <strong id="topPriceOut">0 zł</strong>
+      </div>
     </div>
 
     <form id="repairForm">
       <div class="grid">
         <div>
-          <label class="f" for="brand">Marka (kolejność)</label>
+          <label class="f" for="brand">Marka</label>
           <select id="brand">
             <option value="iPhone" selected>iPhone</option>
             <option value="Samsung">Samsung</option>
-            <option value="Inne">Inne (Xiaomi, Huawei, Motorola, Realme, Oppo...)</option>
+            <option value="Inne">Inne (Android / Xiaomi / Huawei / Motorola...)</option>
           </select>
         </div>
 
         <div>
-          <label class="f" for="presetModel">Szybki wybór modelu</label>
+          <label class="f" for="presetModel">Model</label>
           <select id="presetModel"></select>
         </div>
 
         <div class="full">
-          <label class="f" for="customModel">Wpisz swój model telefonu (dowolny)</label>
-          <input id="customModel" type="text" placeholder="np. iPhone 13 mini, Galaxy S24, Redmi Note 13..." />
+          <label class="f" for="customModel">Wpisz swój model (opcjonalnie)</label>
+          <input id="customModel" type="text" placeholder="np. Galaxy S24, Redmi Note 13..." />
         </div>
 
         <div class="full">
           <label class="f">Co się popsuło? (możesz zaznaczyć kilka)</label>
           <div class="chips" id="issuesWrap">
-            <label class="chip"><input type="checkbox" value="Wymiana baterii" />Wymiana baterii</label>
-            <label class="chip"><input type="checkbox" value="Wymiana plecków" />Wymiana plecków</label>
-            <label class="chip"><input type="checkbox" value="Wymiana ekranu" />Wymiana ekranu</label>
-            <label class="chip"><input type="checkbox" value="Wymiana aparatów" />Wymiana aparatów</label>
-            <label class="chip"><input type="checkbox" value="Czyszczenie aparatów" />Czyszczenie aparatów</label>
-            <label class="chip"><input type="checkbox" value="Wgrywanie systemów" />Wgrywanie systemów</label>
-            <label class="chip"><input type="checkbox" value="Złącze ładowania" />Złącze ładowania</label>
-            <label class="chip"><input type="checkbox" value="Głośnik / mikrofon" />Głośnik / mikrofon</label>
-            <label class="chip"><input type="checkbox" value="Anteny" />Anteny</label>
-            <label class="chip"><input type="checkbox" value="Zalanie" />Zalanie</label>
-            <label class="chip"><input type="checkbox" value="Face ID / czujniki" />Face ID / czujniki</label>
-            <label class="chip"><input type="checkbox" value="Inna usterka" />Inna usterka</label>
+            <label class="chip"><input type="checkbox" value="battery" />Wymiana baterii</label>
+            <label class="chip"><input type="checkbox" value="back" />Wymiana plecków</label>
+            <label class="chip"><input type="checkbox" value="screen" />Wymiana ekranu</label>
+            <label class="chip"><input type="checkbox" value="camera" />Wymiana aparatów</label>
+            <label class="chip"><input type="checkbox" value="camClean" />Czyszczenie aparatów</label>
+            <label class="chip"><input type="checkbox" value="system" />Wgranie systemu</label>
+            <label class="chip"><input type="checkbox" value="port" />Złącze ładowania</label>
+            <label class="chip"><input type="checkbox" value="audio" />Głośnik / mikrofon</label>
+            <label class="chip"><input type="checkbox" value="antenna" />Anteny</label>
+            <label class="chip"><input type="checkbox" value="water" />Zalanie</label>
+            <label class="chip"><input type="checkbox" value="faceid" />Face ID / czujniki</label>
+            <label class="chip"><input type="checkbox" value="other" />Inna usterka</label>
+          </div>
+        </div>
+
+        <div class="grid full" id="variantsGrid">
+          <div id="batteryOpt" class="hidden">
+            <label class="f" for="batteryType">Rodzaj baterii</label>
+            <select id="batteryType">
+              <option value="zam" selected>Zamiennik</option>
+              <option value="oryg">Oryginał</option>
+            </select>
+          </div>
+
+          <div id="screenOpt" class="hidden">
+            <label class="f" for="screenType">Rodzaj ekranu</label>
+            <select id="screenType">
+              <option value="zam" selected>Zamiennik</option>
+              <option value="oled">OLED</option>
+              <option value="oryg">Oryginał</option>
+            </select>
+          </div>
+
+          <div id="cameraOpt" class="hidden">
+            <label class="f" for="cameraType">Rodzaj aparatu</label>
+            <select id="cameraType">
+              <option value="used" selected>Używany</option>
+              <option value="new">Nowy</option>
+            </select>
           </div>
         </div>
 
         <div class="full">
-          <label class="f" for="customIssue">Wpisz własnymi słowami, co się popsuło</label>
-          <textarea id="customIssue" placeholder="np. cichy głośnik rozmów, gubi zasięg LTE, przerywa ładowanie..."></textarea>
+          <label class="f" for="customIssue">Wpisz własnymi słowami, co się popsuło (np. głośnik, antena, inne usterki)</label>
+          <textarea id="customIssue" placeholder="Opisz dokładnie problem..."></textarea>
         </div>
 
         <div class="full">
@@ -159,10 +175,9 @@
 
           <div class="delivery-box" id="deliveryFields">
             <div id="paczkomatField" class="hidden">
-              <label class="f" for="paczkomatCode">Kod Paczkomatu InPost (do odesłania)</label>
+              <label class="f" for="paczkomatCode">Kod Paczkomatu InPost</label>
               <input id="paczkomatCode" type="text" placeholder="np. NOW01A" />
             </div>
-
             <div id="addressFields">
               <div class="grid">
                 <div class="full">
@@ -186,55 +201,186 @@
           </div>
         </div>
 
-        <div class="full">
-          <label class="f">Jak mamy się skontaktować?</label>
-          <div class="choices" id="contactWrap">
-            <label class="chip"><input type="radio" name="contactMethod" value="Telefon" checked />Telefon</label>
-            <label class="chip"><input type="radio" name="contactMethod" value="SMS" />SMS</label>
-            <label class="chip"><input type="radio" name="contactMethod" value="E-mail" />E-mail</label>
-          </div>
-        </div>
-
         <div>
           <label class="f" for="phone">Twój numer telefonu</label>
           <input id="phone" type="tel" required placeholder="np. 600 123 456" />
         </div>
-
         <div>
           <label class="f" for="email">Twój e-mail</label>
           <input id="email" type="email" placeholder="np. klient@domena.pl" />
         </div>
 
-        <div class="full quick-bar" style="margin-bottom: 0;">
+        <div class="full quick-bar" style="margin-bottom:0;">
           <button type="submit" class="ok" id="submitBtn">Wyślij zgłoszenie</button>
           <button type="button" class="sec" id="copyBtn">Kopiuj podsumowanie</button>
         </div>
       </div>
 
-      <div id="statusMsg" class="msg" role="status"></div>
+      <div class="box">
+        <strong>Orientacyjny koszt naprawy (z wymianą):</strong>
+        <div class="price-big" id="priceOut">0 zł</div>
+        <div class="sub">Wycena orientacyjna (część + robocizna). Ostateczną cenę potwierdzimy po oględzinach.</div>
+      </div>
+
       <div class="box">
         <strong>Podsumowanie zgłoszenia</strong>
-        <pre id="summaryBox">Uzupełnij formularz, aby zobaczyć podgląd.</pre>
+        <pre id="summaryBox"></pre>
       </div>
+      <div id="statusMsg" class="msg" role="status"></div>
     </form>
   </div>
 
   <script>
+    const TARGET_EMAIL = "slowikkrystian28@gmail.com";
+    const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`;
+
+    const IPHONE_MODELS = [
+      "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max",
+      "iPhone 12 mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max",
+      "iPhone 13 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max",
+      "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max",
+      "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max",
+      "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max"
+    ];
+
     const MODELS = {
-      "iPhone": ["iPhone 11", "iPhone 12", "iPhone 13 mini", "iPhone 13", "iPhone 14", "iPhone 14 Pro", "iPhone 15", "iPhone 15 Pro", "iPhone 16"],
+      "iPhone": IPHONE_MODELS,
       "Samsung": ["Galaxy S22", "Galaxy S23", "Galaxy S24", "Galaxy A54", "Galaxy A55"],
       "Inne": ["Redmi Note 13", "Poco X6", "Huawei P30", "Motorola Edge", "Inny model"]
     };
 
-    const ENDPOINT = "https://formspree.io/f/TWOJ_ID"; // Podmień na swój endpoint z poprzedniego pliku
+    // Stawki z wymianą (część + robocizna, marża orientacyjna ~50–100 zł)
+    const GROUP_11 = {
+      battery: { zam: 150, oryg: 300 }, back: 200,
+      screen: { zam: 150, oled: 300, oryg: 450 }, camera: { used: 180, new: 300 },
+      camClean: 100, system: 100, port: 150, audio: 180, antenna: 120, water: 100, faceid: 200, other: 100
+    };
+    const GROUP_12_MINI = {
+      battery: { zam: 165, oryg: 315 }, back: 210,
+      screen: { zam: 190, oled: 340, oryg: 490 }, camera: { used: 200, new: 330 },
+      camClean: 100, system: 100, port: 165, audio: 180, antenna: 125, water: 110, faceid: 210, other: 100
+    };
+    const GROUP_12 = {
+      battery: { zam: 175, oryg: 325 }, back: 220,
+      screen: { zam: 200, oled: 360, oryg: 520 }, camera: { used: 210, new: 345 },
+      camClean: 100, system: 100, port: 175, audio: 185, antenna: 130, water: 115, faceid: 220, other: 100
+    };
+    const GROUP_12_PRO = {
+      battery: { zam: 185, oryg: 340 }, back: 235,
+      screen: { zam: 220, oled: 390, oryg: 560 }, camera: { used: 230, new: 375 },
+      camClean: 100, system: 100, port: 185, audio: 190, antenna: 135, water: 120, faceid: 235, other: 100
+    };
+    const GROUP_12_PM = {
+      battery: { zam: 195, oryg: 355 }, back: 250,
+      screen: { zam: 240, oled: 430, oryg: 610 }, camera: { used: 250, new: 400 },
+      camClean: 110, system: 100, port: 195, audio: 195, antenna: 140, water: 125, faceid: 250, other: 110
+    };
+    const GROUP_13_MINI = {
+      battery: { zam: 190, oryg: 345 }, back: 235,
+      screen: { zam: 240, oled: 430, oryg: 610 }, camera: { used: 235, new: 385 },
+      camClean: 110, system: 100, port: 185, audio: 190, antenna: 135, water: 125, faceid: 240, other: 110
+    };
+    const GROUP_13 = {
+      battery: { zam: 200, oryg: 360 }, back: 250,
+      screen: { zam: 250, oled: 450, oryg: 650 }, camera: { used: 250, new: 400 },
+      camClean: 110, system: 100, port: 195, audio: 195, antenna: 140, water: 130, faceid: 250, other: 110
+    };
+    const GROUP_13_PRO = {
+      battery: { zam: 215, oryg: 380 }, back: 270,
+      screen: { zam: 280, oled: 520, oryg: 740 }, camera: { used: 275, new: 440 },
+      camClean: 120, system: 110, port: 205, audio: 205, antenna: 145, water: 135, faceid: 265, other: 120
+    };
+    const GROUP_13_PM = {
+      battery: { zam: 230, oryg: 400 }, back: 290,
+      screen: { zam: 310, oled: 580, oryg: 820 }, camera: { used: 300, new: 480 },
+      camClean: 120, system: 110, port: 215, audio: 215, antenna: 150, water: 145, faceid: 280, other: 120
+    };
+    const GROUP_14 = {
+      battery: { zam: 220, oryg: 390 }, back: 275,
+      screen: { zam: 290, oled: 530, oryg: 750 }, camera: { used: 270, new: 435 },
+      camClean: 120, system: 110, port: 205, audio: 205, antenna: 145, water: 140, faceid: 275, other: 120
+    };
+    const GROUP_14_PLUS = {
+      battery: { zam: 235, oryg: 410 }, back: 295,
+      screen: { zam: 320, oled: 590, oryg: 830 }, camera: { used: 290, new: 465 },
+      camClean: 120, system: 110, port: 215, audio: 215, antenna: 150, water: 145, faceid: 290, other: 120
+    };
+    const GROUP_14_PRO = {
+      battery: { zam: 245, oryg: 430 }, back: 315,
+      screen: { zam: 360, oled: 680, oryg: 940 }, camera: { used: 320, new: 520 },
+      camClean: 130, system: 120, port: 230, audio: 225, antenna: 155, water: 155, faceid: 310, other: 130
+    };
+    const GROUP_14_PM = {
+      battery: { zam: 260, oryg: 455 }, back: 340,
+      screen: { zam: 400, oled: 760, oryg: 1030 }, camera: { used: 350, new: 570 },
+      camClean: 130, system: 120, port: 240, audio: 235, antenna: 160, water: 165, faceid: 330, other: 130
+    };
+    const GROUP_15 = {
+      battery: { zam: 250, oryg: 440 }, back: 320,
+      screen: { zam: 370, oled: 700, oryg: 950 }, camera: { used: 320, new: 520 },
+      camClean: 130, system: 120, port: 230, audio: 225, antenna: 155, water: 160, faceid: 315, other: 130
+    };
+    const GROUP_15_PLUS = {
+      battery: { zam: 265, oryg: 460 }, back: 340,
+      screen: { zam: 400, oled: 760, oryg: 1020 }, camera: { used: 345, new: 560 },
+      camClean: 130, system: 120, port: 240, audio: 235, antenna: 160, water: 170, faceid: 330, other: 140
+    };
+    const GROUP_15_PRO = {
+      battery: { zam: 280, oryg: 485 }, back: 365,
+      screen: { zam: 440, oled: 830, oryg: 1120 }, camera: { used: 375, new: 615 },
+      camClean: 140, system: 130, port: 255, audio: 245, antenna: 170, water: 180, faceid: 350, other: 140
+    };
+    const GROUP_15_PM = {
+      battery: { zam: 295, oryg: 510 }, back: 390,
+      screen: { zam: 480, oled: 900, oryg: 1210 }, camera: { used: 410, new: 670 },
+      camClean: 140, system: 130, port: 270, audio: 255, antenna: 175, water: 190, faceid: 370, other: 150
+    };
+    const GROUP_16 = {
+      battery: { zam: 290, oryg: 500 }, back: 370,
+      screen: { zam: 460, oled: 860, oryg: 1150 }, camera: { used: 390, new: 640 },
+      camClean: 140, system: 130, port: 260, audio: 250, antenna: 170, water: 185, faceid: 360, other: 150
+    };
+    const GROUP_16_PRO = {
+      battery: { zam: 315, oryg: 535 }, back: 405,
+      screen: { zam: 520, oled: 950, oryg: 1270 }, camera: { used: 430, new: 705 },
+      camClean: 150, system: 140, port: 280, audio: 265, antenna: 180, water: 200, faceid: 385, other: 150
+    };
+    const GROUP_16_PM = {
+      battery: { zam: 335, oryg: 570 }, back: 435,
+      screen: { zam: 560, oled: 1030, oryg: 1380 }, camera: { used: 470, new: 770 },
+      camClean: 150, system: 140, port: 295, audio: 280, antenna: 190, water: 215, faceid: 410, other: 160
+    };
+    const GROUP_ANDROID = {
+      battery: { zam: 150, oryg: 300 }, back: 200,
+      screen: { zam: 180, oled: 320, oryg: 480 }, camera: { used: 180, new: 300 },
+      camClean: 100, system: 100, port: 150, audio: 160, antenna: 120, water: 100, faceid: 0, other: 100
+    };
+
+    const REPAIR_PRICES_BY_MODEL = {
+      "iPhone 11": GROUP_11, "iPhone 11 Pro": GROUP_11, "iPhone 11 Pro Max": GROUP_11,
+      "iPhone 12 mini": GROUP_12_MINI, "iPhone 12": GROUP_12, "iPhone 12 Pro": GROUP_12_PRO, "iPhone 12 Pro Max": GROUP_12_PM,
+      "iPhone 13 mini": GROUP_13_MINI, "iPhone 13": GROUP_13, "iPhone 13 Pro": GROUP_13_PRO, "iPhone 13 Pro Max": GROUP_13_PM,
+      "iPhone 14": GROUP_14, "iPhone 14 Plus": GROUP_14_PLUS, "iPhone 14 Pro": GROUP_14_PRO, "iPhone 14 Pro Max": GROUP_14_PM,
+      "iPhone 15": GROUP_15, "iPhone 15 Plus": GROUP_15_PLUS, "iPhone 15 Pro": GROUP_15_PRO, "iPhone 15 Pro Max": GROUP_15_PM,
+      "iPhone 16": GROUP_16, "iPhone 16 Pro": GROUP_16_PRO, "iPhone 16 Pro Max": GROUP_16_PM
+    };
+
+    const ISSUE_LABELS = {
+      battery: "Wymiana baterii", back: "Wymiana plecków", screen: "Wymiana ekranu",
+      camera: "Wymiana aparatów", camClean: "Czyszczenie aparatów", system: "Wgranie systemu",
+      port: "Złącze ładowania", audio: "Głośnik / mikrofon", antenna: "Anteny",
+      water: "Zalanie", faceid: "Face ID / czujniki", other: "Inna usterka"
+    };
 
     const brandEl = document.getElementById("brand");
     const presetModelEl = document.getElementById("presetModel");
     const customModelEl = document.getElementById("customModel");
     const customIssueEl = document.getElementById("customIssue");
-    const paczkomatField = document.getElementById("paczkomatField");
-    const addressFields = document.getElementById("addressFields");
-    const deliveryFields = document.getElementById("deliveryFields");
+    const batteryTypeEl = document.getElementById("batteryType");
+    const screenTypeEl = document.getElementById("screenType");
+    const cameraTypeEl = document.getElementById("cameraType");
+    const topPriceOut = document.getElementById("topPriceOut");
+    const priceOut = document.getElementById("priceOut");
     const summaryBox = document.getElementById("summaryBox");
     const statusMsg = document.getElementById("statusMsg");
     const submitBtn = document.getElementById("submitBtn");
@@ -242,106 +388,142 @@
 
     function fillModels() {
       const list = MODELS[brandEl.value] || [];
-      presetModelEl.innerHTML = list.map((m) => `<option value="${m}">${m}</option>`).join("");
+      presetModelEl.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join("");
     }
 
-    function getPayload() {
-      const issues = Array.from(document.querySelectorAll('#issuesWrap input[type="checkbox"]:checked')).map((el) => el.value);
-      const deliveryMethod = document.querySelector('input[name="deliveryMethod"]:checked')?.value || "";
-      const contactMethod = document.querySelector('input[name="contactMethod"]:checked')?.value || "";
-      return {
-        brand: brandEl.value,
-        model: customModelEl.value.trim() || presetModelEl.value,
-        issues,
-        customIssue: customIssueEl.value.trim(),
-        deliveryMethod,
-        paczkomatCode: document.getElementById("paczkomatCode").value.trim(),
-        recipientName: document.getElementById("recipientName").value.trim(),
-        streetAddress: document.getElementById("streetAddress").value.trim(),
-        postalCode: document.getElementById("postalCode").value.trim(),
-        city: document.getElementById("city").value.trim(),
-        contactMethod,
-        phone: document.getElementById("phone").value.trim(),
-        email: document.getElementById("email").value.trim()
-      };
+    function getPriceTable(brand, model) {
+      if (brand === "iPhone" && REPAIR_PRICES_BY_MODEL[model]) return REPAIR_PRICES_BY_MODEL[model];
+      return GROUP_ANDROID;
     }
 
-    function updateDeliveryUI() {
-      const method = document.querySelector('input[name="deliveryMethod"]:checked')?.value || "";
-      paczkomatField.classList.toggle("hidden", method !== "InPost Paczkomat");
-      const showAddress = method === "Poczta" || method === "InPost kurier";
-      addressFields.classList.toggle("hidden", !showAddress);
-      deliveryFields.classList.toggle("hidden", method === "Odbiór osobisty");
+    function getCheckedIssues() {
+      return Array.from(document.querySelectorAll('#issuesWrap input[type="checkbox"]:checked')).map(c => c.value);
     }
 
-    function updateSummary() {
-      const p = getPayload();
+    function updateUI() {
+      const checked = getCheckedIssues();
+      document.getElementById("batteryOpt").classList.toggle("hidden", !checked.includes("battery"));
+      document.getElementById("screenOpt").classList.toggle("hidden", !checked.includes("screen"));
+      document.getElementById("cameraOpt").classList.toggle("hidden", !checked.includes("camera"));
+
+      const method = document.querySelector('input[name="deliveryMethod"]:checked')?.value || "Poczta";
+      document.getElementById("paczkomatField").classList.toggle("hidden", method !== "InPost Paczkomat");
+      const showAddr = method === "Poczta" || method === "InPost kurier";
+      document.getElementById("addressFields").classList.toggle("hidden", !showAddr);
+      document.getElementById("deliveryFields").classList.toggle("hidden", method === "Odbiór osobisty");
+
+      const modelName = customModelEl.value.trim() || presetModelEl.value;
+      const table = getPriceTable(brandEl.value, presetModelEl.value);
+
+      let total = 0;
+      const issueDetails = checked.map(key => {
+        const baseLabel = ISSUE_LABELS[key] || key;
+        if (key === "battery") {
+          const t = batteryTypeEl.value;
+          total += table.battery[t];
+          return `${baseLabel} (${t === "oryg" ? "oryginał" : "zamiennik"})`;
+        }
+        if (key === "screen") {
+          const t = screenTypeEl.value;
+          total += table.screen[t];
+          return `${baseLabel} (${t === "oryg" ? "oryginał" : t === "oled" ? "OLED" : "zamiennik"})`;
+        }
+        if (key === "camera") {
+          const t = cameraTypeEl.value;
+          total += table.camera[t];
+          return `${baseLabel} (${t === "new" ? "nowy" : "używany"})`;
+        }
+        total += table[key] || 0;
+        return baseLabel;
+      });
+
+      const hasOther = checked.includes("other");
+      const formattedPrice = total > 0 ? `${hasOther ? "od " : ""}${total} zł` : "0 zł";
+      topPriceOut.textContent = formattedPrice;
+      priceOut.textContent = formattedPrice;
+
+      const paczkomat = document.getElementById("paczkomatCode").value.trim();
+      const recipient = document.getElementById("recipientName").value.trim();
+      const street = document.getElementById("streetAddress").value.trim();
+      const postal = document.getElementById("postalCode").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const desc = customIssueEl.value.trim();
+
       const lines = [
-        `Urządzenie: ${p.brand} — ${p.model || "(brak)"}`,
-        `Usterki: ${p.issues.length ? p.issues.join(", ") : "(brak zaznaczonych)"}`,
-        `Opis usterki: ${p.customIssue || "(brak)"}`,
-        `Wysyłka: ${p.deliveryMethod}`,
-        p.paczkomatCode ? `Paczkomat: ${p.paczkomatCode}` : null,
-        (p.recipientName || p.streetAddress || p.postalCode || p.city)
-          ? `Adres: ${[p.recipientName, p.streetAddress, `${p.postalCode} ${p.city}`.trim()].filter(Boolean).join(", ")}`
-          : null,
-        `Kontakt: ${p.contactMethod} | Tel: ${p.phone || "-"} | E-mail: ${p.email || "-"}`
+        `Urządzenie: ${brandEl.value} — ${modelName}`,
+        `Usterki: ${issueDetails.length ? issueDetails.join(", ") : "(brak)"}`,
+        `Opis własny: ${desc || "(brak)"}`,
+        `Orientacyjny koszt (z wymianą): ${total > 0 ? formattedPrice : "do wyceny"}`,
+        `Wysyłka: ${method}`,
+        paczkomat ? `Paczkomat: ${paczkomat}` : null,
+        (recipient || street || postal || city) ? `Adres: ${[recipient, street, `${postal} ${city}`.trim()].filter(Boolean).join(", ")}` : null,
+        `Tel: ${phone || "-"} | E-mail: ${email || "-"}`
       ].filter(Boolean);
+
       summaryBox.textContent = lines.join("\n");
+      return { modelName, issueDetails, desc, total, hasOther, formattedPrice, method, paczkomat, recipient, street, postal, city, phone, email, summary: lines.join("\n") };
     }
 
-    brandEl.addEventListener("change", () => { fillModels(); updateSummary(); });
-    form.addEventListener("input", () => { updateDeliveryUI(); updateSummary(); });
-    form.addEventListener("change", () => { updateDeliveryUI(); updateSummary(); });
+    brandEl.addEventListener("change", () => { fillModels(); updateUI(); });
+    form.addEventListener("input", updateUI);
+    form.addEventListener("change", updateUI);
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(summaryBox.textContent);
         statusMsg.className = "msg ok";
-        statusMsg.textContent = "Skopiowano podsumowanie do schowka.";
+        statusMsg.textContent = "Skopiowano podsumowanie.";
       } catch {
         statusMsg.className = "msg err";
-        statusMsg.textContent = "Nie udało się skopiować podsumowania.";
+        statusMsg.textContent = "Nie udało się skopiować.";
       }
     });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusMsg.className = "msg";
-      statusMsg.textContent = "";
-
-      const payload = getPayload();
-      if (!payload.issues.length && !payload.customIssue) {
+      const data = updateUI();
+      if (!data.issueDetails.length && !data.desc) {
         statusMsg.className = "msg err";
-        statusMsg.textContent = "Zaznacz przynajmniej jedną usterkę albo wpisz opis problemu.";
+        statusMsg.textContent = "Zaznacz usterkę albo wpisz opis problemu.";
         return;
       }
 
       submitBtn.disabled = true;
       try {
-        const res = await fetch(ENDPOINT, {
+        const payload = {
+          _subject: `Naprawa: ${data.modelName} (${data.formattedPrice})`,
+          _template: "table",
+          _captcha: "false",
+          "Podsumowanie zgłoszenia": data.summary,
+          "Telefon": data.phone || "brak",
+          "E-mail klienta": data.email || "brak"
+        };
+        if (data.email) payload._replyto = data.email;
+
+        const res = await fetch(FORMSUBMIT_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error("Błąd wysyłki");
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || out.success === false) throw new Error("Błąd");
         statusMsg.className = "msg ok";
-        statusMsg.textContent = "Zgłoszenie zostało wysłane.";
+        statusMsg.textContent = "Zgłoszenie zostało wysłane na e-mail.";
         form.reset();
         fillModels();
-        updateDeliveryUI();
-        updateSummary();
+        updateUI();
       } catch {
         statusMsg.className = "msg err";
-        statusMsg.textContent = "Nie udało się wysłać zgłoszenia. Sprawdź adres wysyłki w kodzie.";
+        statusMsg.textContent = `Nie udało się wysłać automatycznie. Użyj „Kopiuj podsumowanie” i wyślij na ${TARGET_EMAIL}.`;
       } finally {
         submitBtn.disabled = false;
       }
     });
 
     fillModels();
-    updateDeliveryUI();
-    updateSummary();
+    updateUI();
   </script>
 </body>
 </html>
